@@ -1,0 +1,68 @@
+Done: <>~~<>
+Working on: -->
+
+	priority 3:
+		Collect intel task broken											<>~~<>
+		Buy units at faction bases	 										<>~~<>
+		make tasks MP compatible
+		kill un patrol dynamic task is conflicting with main task			<>~~<>
+		make escape more fun
+		MAJOR BUG!!! cant access stash after switching to FIA				<>~~<>
+		MAJOR BUG!!! Insersion script unfinished
+
+		increase time and corpses for corpse garbage collection				<>~~<>
+		capture zones task
+		make the saving and loading hints coloured
+		save day and night cycle											<>~~<>
+
+		Add Airdrops													    <>~~<>
+		change scav loadout system to efa loadout						    <>~~<>
+		allow scavs of alits to capture zones							    <>~~<>
+		MAJOR BUG!! Tasks completed variable doesnt save after exiting	    <>~~<>
+		Random Events														-->
+		new leveled loot lists for different zones and new AI spawn system	<>~~<>
+		fix rvg loadouts reset when new player joins			 	     	<>~~<>
+		random boss events												    <>~~<>
+		saving and loading broken for clients on Internet and dedicated
+		MAJOR BUG!! crates not loading on dedi
+		areas groups can take over											<>~~<>
+	priority 2:
+		add NIA compatability												<>~~<>
+		rework insurance	    											<>~~<>
+		fix Buying Mercs doesnt reduce money								<>~~<>
+		fix game doesnt save escape											<>~~<>
+		fix player doesnt pay for escape	 								<>~~<>
+
+	priority 1:
+		extend emission time 				  								<>~~<>
+		add a lot of new sellable items to the shop
+
+Date started: 20/08/22
+Date finished: 22/08/22
+
+
+//random code
+
+this addaction["Arsenal",
+{
+    params["_target","_caller"];
+	[_caller, _caller, true] call ace_arsenal_fnc_openBox;
+},[],0.1,false,true,"","_this distance _target < 5"];
+
+{
+	while {true} do
+	{
+		[_x] spawn
+		{
+			params["_player"];
+			sleep 3;
+			if(_player getVariable ["ACE_isUnconscious", false] == true)
+			{
+				_player setDamage 1;
+			};
+		};
+	};
+} foreach allPlayers;
+{
+	_x addWeapon "tf_anprc152";
+} foreach allPlayers;

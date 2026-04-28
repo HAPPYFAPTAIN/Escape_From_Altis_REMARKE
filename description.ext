@@ -1,0 +1,85 @@
+#include "Perk System\Perks\GUI\defines.hpp"
+#include "Perk System\Perks\GUI\control.hpp"
+#include "conv\cfg\defines.hpp"
+#include "conv\cfg\dialogs.hpp"
+//#include "dmd_defines.h"
+//#include "dmd_config.hpp"
+#include "missionConversations.hpp"
+
+disableAI = 1;
+
+__EXEC(HG_Profile = allVariables profileNamespace)
+
+/*
+    Header
+*/
+author = "OpticCobra";
+onLoadName = "Escape From Arma - Altis";
+briefingName = "Escape From Arma - Altis";
+/*
+    Classes
+*/
+
+#include "HG\UI\HG_DialogsMaster.h"
+
+class RscTitles
+{
+    #include "HG\UI\Dialogs\HG_HUD.h"
+	#include "HG\UI\Dialogs\HG_Tags.h"
+};
+
+class CfgClient
+{
+    #include "HG\Config\HG_Config.h"
+};
+
+class CfgSounds
+{
+    #include "scripts\tts_emission\cfgSounds.hpp"
+    //#include "HG\Sounds\HG_Sounds.h"
+    sounds[] =  {radioclick};
+
+    class radioclick
+    {
+        name = "radioclick";
+        sound[] = {radioclick.ogg, 1, 1.0};
+        titles[] = {0, ""};
+    };
+};
+
+class CfgFunctions
+{
+    #include "scripts\tts_emission\cfgFunctions.hpp"
+	#include "HG\Functions\HG_Functions.h"
+    #include "conv\cfg\functions.hpp"
+    #include "sector\cfgFunctions.hpp"
+    //#include "dmd_functions.hpp"
+};
+
+class CfgDebriefing
+{
+    class End6
+    {
+        title = "SINGLEPLAYER DETECTED";
+        subtitle = "";
+        description = "The SP scenario has been disabled due to a large amount of scripts being incompatable. To play, go to Servers > Host server > Host a lan server > Select the mission, click play";
+    };
+};
+
+respawnOnStart = -1;
+enableDebugConsole = 1;
+
+
+class Params
+{
+	#define VIEW_DISTANCE_MIN		1000
+	#define VIEW_DISTANCE_MAX		3500
+	#define VIEW_DISTANCE_DEFAULT	1500
+    #define DAYTIMEHOUR_DEFAULT	08
+	#define TIMEACCELERATION_DEFAULT 10
+
+	#include "\a3\functions_f\Params\paramDebugConsole.inc"
+	#include "\a3\Functions_F_MP_Mark\Params\paramTimeAcceleration.inc"
+    #include "\a3\functions_f\params\paramRevive.inc"
+    #include "\a3\Functions_F\Params\paramGuerFriendly.inc"
+};

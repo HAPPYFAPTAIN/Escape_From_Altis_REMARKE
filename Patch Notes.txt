@@ -1,0 +1,21 @@
+=~ NEW ~=
+- New saving system
+- New stalker like task system
+- New hostage task
+- New task locations
+- New AI spawn system
+- New faction bases
+- New insurance rework
+- New parameters at role selection
+- New multiplayer faction alliance
+
+=~ FIXES ~=
+- Fixed PMC task
+- Fixed undefined variables
+- Fixed naked dead bodies
+- Fixed player doesn't pay for escape
+- Fixed XP script
+- Fixed AI not spawning on dedicated servers
+- Fixed No loadouts on respawn
+- Fixed player side doesn't change when leaving faction
+- Fixed emission time
